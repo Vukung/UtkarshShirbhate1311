@@ -36,6 +36,7 @@ jobs:
         run: npm run build
         env:
           NEXT_PUBLIC_CARTO_API_KEY: ${{ secrets.NEXT_PUBLIC_CARTO_API_KEY }}
+          NEXT_PUBLIC_BASE_PATH: /UtkarshShirbhate1311
 
       - name: Upload website
         uses: actions/upload-pages-artifact@v3

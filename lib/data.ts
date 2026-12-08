@@ -13,7 +13,7 @@ export const personalInfo = {
   social: {
     github: "https://github.com/Vukung",
     linkedin: "https://www.linkedin.com/in/UtkarshShirbhate",
-    resume: "/Utkarsh%20Shirbhate%20Resume.pdf", // RESUME PDF to public folder
+    resume: assetPath("/Utkarsh_Shirbhate_Resume.pdf"), // RESUME PDF to public folder
   },
 
   coordinates: {
@@ -274,13 +274,13 @@ export const projects = [
     ],
     skills: ["React.js", "Node.js", "Express.js", "MySQL", "JWT"],
     links: {
-      github: "https://github.com/Vukung/Resume-Builder-Webapp",
+      github: "https://github.com/Vukung/Resume-Builder",
       live: undefined,
     },
     stats: {
       impact: "80% reduction in resume creation time",
     },
-    logo: "/ResumeRocket.jpg",
+    logo: assetPath("/ResumeRocket.jpg"),
   },
   {
     title: "Pune House Price Prediction Model",
