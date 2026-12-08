@@ -1,5 +1,6 @@
 "use client";
 
+import { AskAssistantBar } from "@/components/assistant/ask-assistant-bar";
 import { LocationWidget } from "@/components/hero/location-widget";
 import { ProfilePhoto } from "@/components/hero/profile-photo";
 import { SocialLinks } from "@/components/hero/social-links";
@@ -38,6 +39,9 @@ export function Sidebar() {
                 {/* Social Links */}
                 <div className="mb-6">
                     <SocialLinks />
+                    <div className="mt-3">
+                        <AskAssistantBar />
+                    </div>
                 </div>
 
                 {/* Scholastic Record - Compact */}

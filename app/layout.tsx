@@ -1,4 +1,7 @@
+import { AssistantButton } from "@/components/assistant/assistant-button";
+import { AssistantPanel } from "@/components/assistant/assistant-panel";
 import { ToastContainer } from "@/components/toast-container";
+import { AssistantProvider } from "@/contexts/assistant-context";
 import { XPManager } from "@/components/xp/xp-manager";
 import { EasterEggProvider } from "@/contexts/easter-egg-context";
 import { Analytics } from "@vercel/analytics/next";
@@ -60,9 +63,13 @@ export default function RootLayout({
           disableTransitionOnChange
         >
           <EasterEggProvider>
-            {children}
-            <ToastContainer />
-            <XPManager />
+            <AssistantProvider>
+              {children}
+              <ToastContainer />
+              <XPManager />
+              <AssistantButton />
+              <AssistantPanel />
+            </AssistantProvider>
           </EasterEggProvider>
         </ThemeProvider>
         {isVercelDeployment && <Analytics />}

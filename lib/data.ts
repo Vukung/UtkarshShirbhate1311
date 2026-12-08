@@ -220,6 +220,27 @@ export const projects = [
     },
   },
   {
+    title: "Ask Utkarsh: AI Recruiter Assistant",
+    description: "",
+    duration: "December 2026",
+    type: "Project",
+    highlights: [
+      "Built a chat assistant that answers recruiters' questions about my projects, skills and experience, using my profile as its only source of facts",
+      "Next.js frontend and Python FastAPI backend deployed as one Vercel project, streaming replies from Groq's gpt-oss-120b",
+      "Validated every request with Pydantic, kept the API key server-side, and limited each visitor with Vercel firewall rate limiting",
+      "Tested answers against a 12-question review table, then added prompt rules and server-side text cleanup after finding invented details",
+      "Covered validation, failures and streaming with 55 Pytest tests, with the LLM mocked",
+    ],
+    skills: ["Next.js", "TypeScript", "FastAPI", "Python", "Groq", "Vercel"],
+    links: {
+      github: "https://github.com/Vukung/ask-utkarsh",
+      live: "https://ask-utkarsh.vercel.app",
+    },
+    stats: {
+      impact: "Live AI assistant for recruiters",
+    },
+  },
+  {
     title: "AI Conversational Sales Agent",
     description: "",
     duration: "August 2026",
