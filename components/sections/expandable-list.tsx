@@ -101,7 +101,7 @@ export function SkillPills({ skills }: { skills: string[] }) {
     return (
         <div className="flex flex-wrap gap-1.5">
             {skills.map((skill) => (
-                <span key={skill} className="rounded-full border px-2.5 py-0.5 text-xs font-medium badge-green">
+                <span key={skill} className="rounded-full border border-zinc-200 bg-zinc-100 px-2.5 py-0.5 text-xs font-medium text-zinc-600 dark:border-zinc-800 dark:bg-zinc-900/60 dark:text-zinc-400">
                     {skill}
                 </span>
             ))}
