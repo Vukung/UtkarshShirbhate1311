@@ -21,13 +21,15 @@ export default function Home() {
               <Navbar />
             </div>
 
-            {/* Skills */}
-            <SkillsSection />
+            {/* Experience */}
+            <div id="experience" className="scroll-mt-20">
+              <ExperienceSection />
+            </div>
             <div className="mb-4" />
 
-            {/* Experience */}
-            <div id="experience">
-              <ExperienceSection />
+            {/* Projects */}
+            <div id="projects" className="scroll-mt-20">
+              <ProjectsSection />
             </div>
             <div className="mb-4" />
 
@@ -35,14 +37,14 @@ export default function Home() {
             <OpenSourceSection />
             <div className="mb-4" />
 
-            {/* Projects */}
-            <div id="projects">
-              <ProjectsSection />
+            {/* Skills */}
+            <div id="skills" className="scroll-mt-20">
+              <SkillsSection />
             </div>
             <div className="mb-4" />
 
             {/* Achievements */}
-            <div id="achievements">
+            <div id="achievements" className="scroll-mt-20">
               <AchievementsSection />
             </div>
           </main>
