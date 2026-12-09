@@ -112,7 +112,9 @@ export default function MapComponent({ currentTime, temperature, weatherConditio
                     <TileLayer
                         attribution={tileAttribution}
                         url={tileUrl}
-                        subdomains={cartoApiKey ? "abcd" : undefined}
+                        // Only override when using Carto: passing `undefined` wipes Leaflet's
+                        // default ["a","b","c"] and crashes tile URL building.
+                        {...(cartoApiKey ? { subdomains: "abcd" } : {})}
                         maxZoom={18}
                         className="map-tiles-readable"
                     />
