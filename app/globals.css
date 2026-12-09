@@ -170,3 +170,91 @@
     @apply bg-yellow-500/20 text-yellow-400 border-yellow-500/30;
   }
 }
+/* Genie intro countdown bar (components/assistant/genie-intro.tsx) */
+@keyframes genie-countdown {
+  from { transform: scaleX(1); }
+  to { transform: scaleX(0); }
+}
+
+/* ─── "Ask my AI" bar: Gemini gradient (components/assistant/ask-assistant-bar.tsx) ───
+   data-genie: pre (plain) → sweep (light runs left→right, border lights up) → lit (flowing multicolour). */
+.genie-bar {
+  --gemini: linear-gradient(90deg, #4285f4, #9b72cb, #d96570, #9b72cb, #4285f4);
+  position: relative;
+  isolation: isolate; /* keeps the z-index:-1 layers above the bar's own background */
+}
+.genie-bar::before,
+.genie-bar::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  border-radius: inherit;
+  z-index: -1;
+  opacity: 0;
+}
+/* Gradient border ring */
+.genie-bar::before {
+  inset: -1px;
+  padding: 1.5px;
+  background: var(--gemini);
+  background-size: 200% 100%;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+/* Fill layer: the travelling light during the sweep, a soft tint once lit */
+.genie-bar::after {
+  inset: 0;
+}
+
+/* sweep (keep durations in step with SWEEP_DUR in genie-intro.tsx) */
+.genie-bar[data-genie="sweep"]::before {
+  opacity: 1;
+  animation: genie-ring-reveal 1100ms cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+.genie-bar[data-genie="sweep"]::after {
+  opacity: 0.6;
+  background: linear-gradient(90deg, transparent, #4285f4 30%, #9b72cb 50%, #d96570 70%, transparent);
+  background-size: 40% 100%;
+  background-repeat: no-repeat;
+  filter: blur(3px);
+  animation: genie-sweep 1100ms cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+
+/* lit */
+.genie-bar[data-genie="lit"] {
+  color: var(--foreground);
+}
+.genie-bar[data-genie="lit"]::before {
+  opacity: 1;
+  animation: genie-flow 6s linear infinite;
+}
+.genie-bar[data-genie="lit"]::after {
+  background: var(--gemini);
+  background-size: 200% 100%;
+  opacity: 0.14;
+  animation:
+    genie-lit-burst 1.2s ease-out,
+    genie-flow 6s linear infinite;
+  transition: opacity 200ms ease;
+}
+.genie-bar[data-genie="lit"]:hover::after {
+  opacity: 0.24;
+}
+
+@keyframes genie-ring-reveal {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+/* With a 40%-wide band, -66.7% / 166.7% move it from fully off the left edge to fully off the right. */
+@keyframes genie-sweep {
+  from { background-position: -66.7% 0; }
+  to { background-position: 166.7% 0; }
+}
+@keyframes genie-flow {
+  to { background-position: 200% 0; }
+}
+@keyframes genie-lit-burst {
+  0% { opacity: 0.7; }
+  100% { opacity: 0.14; }
+}
